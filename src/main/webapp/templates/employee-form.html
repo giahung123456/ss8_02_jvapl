@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .error-msg { color: red; font-size: 0.9em; margin-top: 5px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; }
+        input { width: 300px; padding: 5px; }
+        button { padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<h2>Thêm Mới Nhân Viên</h2>
+
+<form th:action="@{/hr/add-employee}" th:object="${employee}" method="post">
+
+    <div class="form-group">
+        <label>Họ và tên:</label>
+        <input type="text" th:field="*{fullName}" />
+        <p class="error-msg" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+    </div>
+
+    <div class="form-group">
+        <label>Tuổi:</label>
+        <input type="number" th:field="*{age}" />
+        <p class="error-msg" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></p>
+    </div>
+
+    <div class="form-group">
+        <label>Email:</label>
+        <input type="text" th:field="*{email}" />
+        <p class="error-msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+    </div>
+
+    <button type="submit">Lưu nhân viên</button>
+</form>
+</body>
+</html>

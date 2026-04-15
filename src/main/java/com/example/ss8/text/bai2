@@ -1,0 +1,8 @@
+Phần 1 - Phân tích logic: Tại sao vẫn bị lỗi 400 và trang trắng?
+Dù  đã có dòng check if (bindingResult.hasErrors()), nhưng hệ thống vẫn quăng lỗi 400 Bad Request vì một quy tắc "bất thành văn" trong Spring MVC:
+
+Thứ tự tham số sai: Trong Spring MVC, tham số BindingResult bắt buộc phải đứng ngay sau đối tượng được validate (đối tượng có gắn @Valid).
+
+Hậu quả: Ở code hiện tại, bạn đặt Model model xen giữa EmployeeDto employee và BindingResult bindingResult. Khi đó, Spring sẽ không thể liên kết kết quả validate vào bindingResult một cách chính xác.
+
+Cơ chế lỗi: Vì không tìm thấy BindingResult ở vị trí hợp lệ, Spring sẽ ném thẳng ngoại lệ MethodArgumentNotValidException. Do bạn không có bộ xử lý lỗi toàn cục (Global Exception Handler), mặc định trình duyệt sẽ nhận về trang trắng lỗi 400.
